@@ -1,13 +1,24 @@
 ---
 name: slides
-description: Create HTML slide presentations from reference materials. Use when users ask to create slides, presentations, decks, or pitch materials. Accepts any input files (docs, PDFs, images, markdown) and produces clean HTML slides with CSS animations, keyboard navigation, and animated charts. Preferred over PowerPoint generation.
+description: Create HTML slide presentations from reference materials. Use when users ask to create slides, presentations, decks, or pitch materials, including Lintasarta / Cloudeka branded decks and short executive briefings for a chief. Accepts any input files (docs, PDFs, images, markdown) and produces clean HTML slides with CSS animations, keyboard navigation, and animated charts, plus a PDF when asked. Preferred over PowerPoint generation.
 ---
 
 # Slides
 
 Create professional HTML slide presentations with PPT-like navigation from any reference materials.
 
-## Workflow
+## Pick the template first
+
+| Situation | Template | Method |
+|---|---|---|
+| Lintasarta / Cloudeka theme, or a short briefing for a chief or other executive | `assets/lintasarta/template.html` (white, 1920 x 1080, Fira Sans, Cloudeka 2025 artwork) | [references/lintasarta-exec-deck.md](references/lintasarta-exec-deck.md): deck folder setup, 5-slide story, writing for a chief, app screenshots, visual check, PDF export |
+| Anything else (technical talks, demos, dark modern look) | `assets/base-template.html` | the workflow below |
+
+The Lintasarta template is a folder, not a single file: copy `assets/` and `fonts/` with it. Its five sample slides are
+recipes (cover; flow + cards + risk callout; flow + photo panel; screenshots + big numbers; scope / next + decision bar):
+keep the ones you need and reuse their components.
+
+## Workflow (base template)
 
 ### 1. Gather context
 
@@ -232,4 +243,7 @@ For complex visualizations (diagrams, timelines, animated demos), see [reference
 
 ## Output
 
-Single self-contained HTML file. All styles inline. Opens in any browser. Print to PDF if needed.
+Base template: a single self-contained HTML file. All styles inline. Opens in any browser. Print to PDF if needed.
+
+Lintasarta template: a folder (`index.html`, `assets/`, `fonts/`, `shots/`) and, when asked, a 16:9 PDF exported with
+headless Chrome (command in the reference). Branded decks stay local files; do not publish them as public pages.

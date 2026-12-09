@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{DECK TITLE}}</title>
+<!--
+  Lintasarta / Cloudeka executive deck (Cloudeka 2025 template), 1920 x 1080 board.
+  Copy this whole folder (template.html, assets/, fonts/) next to the deck, rename template.html to index.html,
+  then replace every {{...}} and delete the slides or components you do not use.
+  Slide recipes in this file:  1 cover · 2 flow + cards + side callout · 3 flow + blue panel
+                               4 screenshots + stats · 5 two columns (scope / next) + decision bar
+-->
+<style>
+@font-face { font-family: "Fira Sans"; font-weight: 400; src: url("fonts/fira-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-weight: 500; src: url("fonts/fira-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-weight: 600; src: url("fonts/fira-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-weight: 700; src: url("fonts/fira-sans-latin-700-normal.woff2") format("woff2"); }
+
+/* Lintasarta (Cloudeka 2025 template): white slides, Fira Sans, blues #2595D3 / #0070C0, ink #33414F, grey #566776. */
+:root {
+  --blue: #2595d3; --blue-deep: #0070c0; --navy: #12324f; --wash: #0a4f93;
+  --ink: #33414f; --muted: #566776; --rule: #d8e5f1; --soft: #f3f7fb; --soft-blue: #e2eef9;
+  --red: #c8372d; --red-soft: #fbe9e7; --amber: #d18f00; --amber-soft: #fff7e6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #1d2733; font-family: "Fira Sans", system-ui, sans-serif; color: var(--ink); }
+body { overflow: hidden; }
+
+.deck { position: fixed; inset: 0; display: grid; place-items: center; }
+.slide { position: absolute; width: 1920px; height: 1080px; background: #fff; overflow: hidden; transform-origin: center center; display: none; }
+.slide.active { display: block; }
+.abs { position: absolute; }
+
+/* Content slide chrome: thin gradient strip, logos top right, page number bottom right. */
+.strip { position: absolute; left: 0; top: 0; width: 1920px; height: 9px; background: linear-gradient(90deg, #2595d3, #4472c4); }
+.logo-c { position: absolute; left: 1566px; top: 31px; width: 161px; height: 64px; }
+.logo-l { position: absolute; left: 1727px; top: 26px; width: 161px; height: 73px; }
+.pgno { position: absolute; right: 64px; bottom: 40px; font-size: 20px; color: #9aa8b5; letter-spacing: .04em; }
+.footnote { position: absolute; left: 96px; bottom: 40px; font-size: 20px; color: #8796a5; }
+
+.kicker { font-size: 24px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+.title { font-size: 60px; font-weight: 600; letter-spacing: -.01em; line-height: 1.1; color: var(--navy); }
+.lede { font-size: 28px; line-height: 1.45; color: var(--muted); }
+/* Header block: keep the title to one line (about 36 characters at 60px in 1380px). Narrow it beside a side panel. */
+.head { position: absolute; left: 96px; top: 92px; width: 1380px; }
+.head .title { margin-top: 14px; }
+.head .lede { margin-top: 18px; max-width: 1340px; }
+
+/* Cover */
+.cover-title { font-size: 104px; font-weight: 700; color: var(--blue-deep); letter-spacing: -.02em; line-height: 1; }
+.cover-sub { font-size: 38px; line-height: 1.3; color: var(--navy); font-weight: 500; }
+.cover-meta { font-size: 24px; color: var(--muted); border-top: 3px solid var(--blue); padding-top: 18px; }
+
+/* Flow diagram: numbered steps joined by arrows. .hl = the step to notice, .human = a step that waits for a person. */
+.flow { position: absolute; display: flex; align-items: stretch; }
+.step { width: 300px; background: var(--soft); border: 2px solid var(--rule); border-radius: 18px; padding: 26px 26px 24px; }
+.step .n { width: 46px; height: 46px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 22px; display: grid; place-items: center; }
+.step h4 { margin-top: 18px; font-size: 30px; font-weight: 600; color: var(--navy); }
+.step p { margin-top: 10px; font-size: 22px; line-height: 1.4; color: var(--muted); }
+.step.hl { background: var(--soft-blue); border-color: var(--blue); }
+.step.human { background: var(--amber-soft); border-color: #e5a91a; }
+.step.human .n { background: var(--amber); }
+.arrow { width: 52px; display: grid; place-items: center; }
+.arrow svg { width: 40px; height: 40px; }
+.loop { position: absolute; font-size: 21px; color: var(--blue); font-weight: 500; display: flex; align-items: center; gap: 12px; }
+
+/* Three short cards in a row */
+.cards3 { position: absolute; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.card { background: #fff; border: 2px solid var(--rule); border-radius: 18px; padding: 24px 28px; }
+.card h4 { font-size: 28px; font-weight: 600; color: var(--navy); }
+.card p { margin-top: 8px; font-size: 22px; line-height: 1.42; color: var(--muted); }
+
+/* Callouts: .red for a risk, .blue for a principle or a decision */
+.callout { position: absolute; border-radius: 16px; padding: 22px 30px; font-size: 25px; line-height: 1.4; display: flex; gap: 18px; align-items: center; }
+.callout.red { background: var(--red-soft); color: #7d241d; border-left: 8px solid var(--red); }
+.callout.blue { background: var(--soft-blue); color: var(--navy); border-left: 8px solid var(--blue); }
+.callout b { font-weight: 600; }
+
+/* Side panel: the template's photo under a deep blue wash, with the leaf motif */
+.panel { position: absolute; border-radius: 22px; color: #fff; padding: 44px 46px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(10,52,110,.94) 0%, rgba(14,82,160,.88) 55%, rgba(37,149,211,.82) 100%), url("assets/cover-photo.jpeg") 58% center / cover; }
+.panel::after { content: ""; position: absolute; right: -70px; top: -70px; width: 300px; height: 300px; opacity: .25; background: url("assets/motif-white.png") center / contain no-repeat; }
+.panel h3 { font-size: 30px; font-weight: 600; letter-spacing: .02em; position: relative; z-index: 1; }
+.panel ul { list-style: none; margin-top: 26px; display: grid; gap: 24px; position: relative; z-index: 1; }
+.panel li b { display: block; font-size: 26px; font-weight: 600; color: #fff; }
+.panel li span { display: block; margin-top: 4px; font-size: 21px; line-height: 1.4; color: #d8e8f7; }
+
+/* Screenshot frames: crop the image to the frame's aspect ratio first; the label hides if the image is missing */
+.shot { position: absolute; border-radius: 14px; overflow: hidden; background: var(--soft); border: 2px solid var(--rule); box-shadow: 0 10px 36px rgb(18 50 79 / 14%); }
+.shot img { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; background: #fff; }
+.shot .cap { position: absolute; z-index: 2; left: 14px; top: 14px; background: rgb(18 50 79 / 88%); color: #fff; font-size: 19px; font-weight: 500; padding: 7px 14px; border-radius: 8px; }
+.shot .ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; color: #9aa8b5; }
+
+/* Big numbers row */
+.stats { position: absolute; display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.stat { background: var(--soft); border-radius: 16px; padding: 20px 22px; border-top: 6px solid var(--blue); }
+.stat b { display: block; font-size: 46px; font-weight: 700; color: var(--blue-deep); line-height: 1; }
+.stat span { display: block; margin-top: 10px; font-size: 20px; line-height: 1.3; color: var(--muted); }
+
+/* Pill badge, e.g. the model or platform used */
+.badge { position: absolute; display: inline-flex; align-items: center; gap: 14px; background: var(--navy); color: #fff; border-radius: 999px; padding: 12px 26px 12px 14px; font-size: 22px; }
+.badge i { font-style: normal; background: var(--blue); border-radius: 999px; padding: 6px 14px; font-size: 18px; font-weight: 600; letter-spacing: .06em; }
+
+/* Two columns of rows: .scope (icon rows on grey) and .next (numbered rows with a border) */
+.col { position: absolute; }
+.col h3 { font-size: 30px; font-weight: 600; color: var(--navy); display: flex; align-items: center; gap: 14px; }
+.col h3::before { content: ""; width: 10px; height: 34px; border-radius: 5px; background: var(--blue); }
+.scope, .next { margin-top: 26px; display: grid; gap: 18px; }
+.scope .row { display: flex; gap: 18px; align-items: flex-start; background: var(--soft); border-radius: 16px; padding: 22px 26px; }
+.scope .row .ic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #fff; }
+.scope .row .ic svg { width: 26px; height: 26px; fill: none; stroke: var(--wash); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.next .row { display: flex; gap: 22px; align-items: flex-start; border: 2px solid var(--rule); border-radius: 16px; padding: 22px 26px; }
+.next .row .n { flex: none; width: 50px; height: 50px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 24px; font-weight: 700; }
+.scope .row b, .next .row b { display: block; font-size: 26px; font-weight: 600; color: var(--navy); }
+.scope .row span, .next .row span { display: block; margin-top: 4px; font-size: 21px; line-height: 1.4; color: var(--muted); }
+
+/* Navigation dots */
+.nav { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+.nav button { width: 12px; height: 12px; border-radius: 50%; border: 0; background: rgb(255 255 255 / 35%); cursor: pointer; }
+.nav button.on { background: #fff; }
+
+/* Print / PDF: one slide per 1920 x 1080 page */
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { background: #fff; overflow: visible; height: auto; }
+  .deck { position: static; display: block; }
+  .slide { position: relative; display: block !important; transform: none !important; page-break-after: always; break-after: page; }
+  .nav { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1. Cover: the template's title layout. Keep the title short; the subtitle carries the one-line message. -->
+<section class="slide">
+  <img class="abs" src="assets/cover-photo.jpeg" alt="" style="left:627px;top:0;width:1293px;height:1080px;object-fit:cover">
+  <img class="abs" src="assets/motif-white.png" alt="" style="left:1492px;top:0;width:428px;height:429px;opacity:.55">
+  <img class="abs" src="assets/cover-panel.png" alt="" style="left:0;top:0;width:1251px;height:1080px">
+  <img class="abs" src="assets/cover-lines.png" alt="" style="left:0;top:696px;width:412px;height:381px;opacity:.8">
+  <img class="abs" src="assets/logo-lintasarta.png" alt="Lintasarta" style="left:38px;top:130px;width:273px;height:124px">
+  <img class="abs" src="assets/logo-cloudeka.png" alt="Cloudeka" style="left:287px;top:148px;width:242px;height:96px">
+  <div class="abs kicker" style="left:69px;top:352px">{{AREA · INTERNAL BRIEFING}}</div>
+  <div class="abs cover-title" style="left:69px;top:420px;width:760px">{{TITLE}}</div>
+  <div class="abs cover-sub" style="left:69px;top:552px;width:720px">{{One-line message, at most two lines}}</div>
+  <div class="abs cover-meta" style="left:69px;top:880px;width:640px">{{Context line}}<br>{{Month Year}}</div>
+</section>
+
+<!-- 2. Flow of 4 steps, a loop note, 3 cards, and a red callout on the right (the "why it matters"). -->
+<section class="slide">
+  <div class="strip"></div>
+  <img class="logo-c" src="assets/logo-cloudeka.png" alt="Cloudeka"><img class="logo-l" src="assets/logo-lintasarta.png" alt="Lintasarta">
+  <div class="head">
+    <div class="kicker">{{Kicker}}</div>
+    <div class="title">{{Title that states the conclusion}}</div>
+    <div class="lede">{{One sentence that explains it to a non-technical reader.}}</div>
+  </div>
+  <div class="flow" style="left:96px;top:420px">
+    <div class="step"><div class="n">1</div><h4>{{Step}}</h4><p>{{Plain-language sentence.}}</p></div>
+    <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#2595d3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="step"><div class="n">2</div><h4>{{Step}}</h4><p>{{Plain-language sentence.}}</p></div>
+    <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#2595d3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="step hl"><div class="n">3</div><h4>{{Key step}}</h4><p>{{Plain-language sentence.}}</p></div>
+    <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#2595d3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="step"><div class="n">4</div><h4>{{Step}}</h4><p>{{Plain-language sentence.}}</p></div>
+  </div>
+  <div class="loop" style="left:420px;top:700px">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2595d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>
+    {{Optional note under the flow}}
+  </div>
+  <div class="cards3" style="left:96px;top:770px;width:1340px">
+    <div class="card"><h4>{{Strength}}</h4><p>{{Five to eight words.}}</p></div>
+    <div class="card"><h4>{{Strength}}</h4><p>{{Five to eight words.}}</p></div>
+    <div class="card"><h4>{{Strength}}</h4><p>{{Five to eight words.}}</p></div>
+  </div>
+  <div class="callout red" style="left:1490px;top:420px;width:370px;height:520px;flex-direction:column;align-items:flex-start;justify-content:center">
+    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#c8372d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.5v.5"/></svg>
+    <div><b>{{Why it matters}}</b><br><br>{{Two short sentences on the risk or the stake.}}</div>
+  </div>
+  <div class="pgno">2</div>
+</section>
+
+<!-- 3. Flow of 4 narrower steps (one .human), a blue principle callout, and the blue photo panel on the right.
+        The header is narrowed to 1120px so it never runs under the panel. -->
+<section class="slide">
+  <div class="strip"></div>
+  <img class="logo-c" src="assets/logo-cloudeka.png" alt="Cloudeka"><img class="logo-l" src="assets/logo-lintasarta.png" alt="Lintasarta">
+  <div class="head" style="width:1120px">
+    <div class="kicker">{{Kicker}}</div>
+    <div class="title">{{Short title, one line}}</div>
+    <div class="lede">{{One sentence.}}</div>
+  </div>
+  <div class="flow" style="left:96px;top:420px">
+    <div class="step" style="width:236px"><div class="n">1</div><h4>{{Step}}</h4><p>{{Short sentence.}}</p></div>
+    <div class="arrow" style="width:40px"><svg viewBox="0 0 24 24" fill="none" stroke="#2595d3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="step" style="width:236px"><div class="n">2</div><h4>{{Step}}</h4><p>{{Short sentence.}}</p></div>
+    <div class="arrow" style="width:40px"><svg viewBox="0 0 24 24" fill="none" stroke="#2595d3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="step human" style="width:236px"><div class="n">3</div><h4>{{Human step}}</h4><p>{{Short sentence.}}</p></div>
+    <div class="arrow" style="width:40px"><svg viewBox="0 0 24 24" fill="none" stroke="#2595d3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="step hl" style="width:236px"><div class="n">4</div><h4>{{Step}}</h4><p>{{Short sentence.}}</p></div>
+  </div>
+  <div class="callout blue" style="left:96px;top:760px;width:1100px">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0a4f93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M12 3l8 3v6c0 4.5-3.4 8.4-8 9-4.6-.6-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <div><b>{{Principle.}}</b> {{One sentence on it.}}</div>
+  </div>
+  <div class="panel" style="left:1280px;top:300px;width:580px;height:600px">
+    <h3>{{Panel heading}}</h3>
+    <ul>
+      <li><b>{{Item}}</b><span>{{One line.}}</span></li>
+      <li><b>{{Item}}</b><span>{{One line.}}</span></li>
+      <li><b>{{Item}}</b><span>{{One line.}}</span></li>
+      <li><b>{{Item}}</b><span>{{One line.}}</span></li>
+    </ul>
+  </div>
+  <div class="pgno">3</div>
+</section>
+
+<!-- 4. Proof: a badge, one large and two small screenshots, five big numbers, an honest footnote.
+        Frames: large 1020x470 (aspect 2.17), small 678x222 (aspect 3.05). Crop screenshots to these ratios. -->
+<section class="slide">
+  <div class="strip"></div>
+  <img class="logo-c" src="assets/logo-cloudeka.png" alt="Cloudeka"><img class="logo-l" src="assets/logo-lintasarta.png" alt="Lintasarta">
+  <div class="head">
+    <div class="kicker">{{Kicker · what was tested}}</div>
+    <div class="title">{{Short title}}</div>
+  </div>
+  <div class="badge" style="left:96px;top:236px"><i>{{TAG}}</i>{{Badge text}}</div>
+  <div class="shot" style="left:96px;top:318px;width:1020px;height:470px">
+    <img src="shots/main.png" alt="" onerror="this.remove()"><div class="ph">{{main screenshot}}</div>
+    <div class="cap">{{What this shows}}</div>
+  </div>
+  <div class="shot" style="left:1146px;top:318px;width:678px;height:222px">
+    <img src="shots/side-1.png" alt="" onerror="this.remove()"><div class="ph">{{screenshot}}</div>
+    <div class="cap">{{What this shows}}</div>
+  </div>
+  <div class="shot" style="left:1146px;top:566px;width:678px;height:222px">
+    <img src="shots/side-2.png" alt="" onerror="this.remove()"><div class="ph">{{screenshot}}</div>
+    <div class="cap">{{What this shows}}</div>
+  </div>
+  <div class="stats" style="left:96px;top:818px;width:1728px">
+    <div class="stat"><b>{{N}}</b><span>{{what it counts}}</span></div>
+    <div class="stat"><b>{{N}}</b><span>{{what it counts}}</span></div>
+    <div class="stat"><b>{{N}}</b><span>{{what it counts}}</span></div>
+    <div class="stat"><b>{{N}}</b><span>{{what it counts}}</span></div>
+    <div class="stat"><b>{{N}}</b><span>{{what it counts}}</span></div>
+  </div>
+  <div class="footnote" style="bottom:28px">{{Source or caveat in one line.}}</div>
+  <div class="pgno" style="bottom:28px">4</div>
+</section>
+
+<!-- 5. Two columns (where we are / what's next) and a decision bar. -->
+<section class="slide">
+  <div class="strip"></div>
+  <img class="logo-c" src="assets/logo-cloudeka.png" alt="Cloudeka"><img class="logo-l" src="assets/logo-lintasarta.png" alt="Lintasarta">
+  <div class="head">
+    <div class="kicker">{{Status}}</div>
+    <div class="title">{{Where we are, and what’s next}}</div>
+  </div>
+  <div class="col" style="left:96px;top:270px;width:780px">
+    <h3>{{Current scope}}</h3>
+    <div class="scope">
+      <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+        <div><b>{{Fact}}</b><span>{{One line.}}</span></div></div>
+      <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/></svg></div>
+        <div><b>{{Limit}}</b><span>{{One line.}}</span></div></div>
+      <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <div><b>{{Fact}}</b><span>{{One line.}}</span></div></div>
+    </div>
+  </div>
+  <div class="col" style="left:960px;top:270px;width:864px">
+    <h3>{{What’s next}}</h3>
+    <div class="next">
+      <div class="row"><div class="n">1</div><div><b>{{Step}}</b><span>{{One line.}}</span></div></div>
+      <div class="row"><div class="n">2</div><div><b>{{Step}}</b><span>{{One line.}}</span></div></div>
+      <div class="row"><div class="n">3</div><div><b>{{Step}}</b><span>{{One line.}}</span></div></div>
+      <div class="row"><div class="n">4</div><div><b>{{Step}}</b><span>{{One line.}}</span></div></div>
+    </div>
+  </div>
+  <div class="callout blue" style="left:96px;top:920px;width:1728px;padding:18px 30px">
+    <b>Decision needed:</b>&nbsp;{{the one thing the audience should approve}}
+  </div>
+  <div class="pgno" style="bottom:12px">5</div>
+</section>
+
+</div>
+<div class="nav" id="nav"></div>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll(".slide")];
+  const nav = document.getElementById("nav");
+  let i = 0;
+  try { i = Math.min(slides.length - 1, Math.max(0, parseInt(location.hash.slice(1), 10) - 1 || 0)); } catch (e) {}
+  slides.forEach((_, k) => { const b = document.createElement("button"); b.title = "Slide " + (k + 1); b.onclick = () => go(k); nav.appendChild(b); });
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    slides.forEach(el => el.style.transform = "scale(" + s + ")");
+  }
+  function go(k) {
+    i = Math.max(0, Math.min(slides.length - 1, k));
+    slides.forEach((el, n) => el.classList.toggle("active", n === i));
+    [...nav.children].forEach((b, n) => b.classList.toggle("on", n === i));
+    try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+  }
+  addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    if (e.key === "Home") go(0);
+    if (e.key === "End") go(slides.length - 1);
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".nav")) go(i + (e.clientX > innerWidth / 3 ? 1 : -1)); });
+  addEventListener("resize", fit);
+  fit(); go(i);
+})();
+</script>
+</body>
+</html>
