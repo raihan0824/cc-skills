@@ -1,20 +1,42 @@
-# Lintasarta executive deck: template and method
+# Executive deck: themes, template and method
 
-For a short deck aimed at a chief or other non-technical leader, in Lintasarta / Cloudeka branding. The template is the
-Cloudeka 2025 presentation template, taken from the `lintasarta` theme of the learn-llm-lms repository
-(`themes/lintasarta/`, 16:9). That repository also has `themes/lintasarta-v2/`, a 10:3 wall-screen version; use it only
-for a wall screen, not for a briefing.
+For a short deck aimed at a chief or other non-technical leader. The themes are the deck themes of the learn-llm-lms
+repository (the built-in themes in `web/src/styles/slides.css` and the instance themes in `themes/`), rebuilt as plain
+HTML so a deck needs no app.
 
-Everything needed is in `assets/lintasarta/`: `template.html`, `assets/` (logos, cover photo, cover panel, network lines,
-leaf motif) and `fonts/` (Fira Sans, OFL licence; Lintasarta's own typeface is not licensed for this use).
+Everything is in `assets/deck/`:
+
+- `template.html`: 1920 x 1080 (16:9), seven themes chosen with `data-theme` on `<html>`.
+- `wall-template.html`: 3600 x 1080 (10:3) Lintasarta v2, only for a wide LED / wall screen.
+- `art/lintasarta/` (Cloudeka 2025 template: logos, cover photo and panel, network lines, leaf motif) and
+  `art/lintasarta-v2/` (skyline, ribbon, batik corners, wayang, content wash, logos).
+- `fonts/`: Fira Sans, Source Serif 4, IBM Plex Sans, Inter (all OFL, licences beside them). Lintasarta's own typeface is
+  not licensed for this use, so Fira Sans stands in, as in learn-llm-lms.
+
+## 0. Pick the theme
+
+| Theme | Look | Head / body font | Use it for |
+|---|---|---|---|
+| `executive` | white slides, navy cover, teal accent | Source Serif 4 / Inter | the default for a leadership briefing |
+| `blue` | white, deep blue cover, corporate blue accent | Source Serif 4 / Inter | corporate or customer-facing decks |
+| `editorial` | warm paper, near-black cover, rust accent | Source Serif 4 / Inter | a narrative, essay-like talk |
+| `evergreen` | white, deep green cover, teal accent | IBM Plex Sans | sustainability, operations, calm technical |
+| `midnight` | dark navy throughout, light blue accent | Source Serif 4 / Inter | a dark room, keynote style |
+| `graphite` | dark grey throughout, amber accent | IBM Plex Sans | engineering audiences, dark room |
+| `lintasarta` | Cloudeka 2025 template: photo cover, logos, blue strip | Fira Sans | anything for Lintasarta / Cloudeka |
+| `lintasarta-v2` | `wall-template.html`, 10:3 skyline template | Fira Sans | a Lintasarta wall screen only |
+
+Set it in the copied file: `<html lang="en" data-theme="executive">`. To compare themes, open the template with
+`?theme=<id>` in the URL. The non-Lintasarta themes draw quiet rings on the cover and a short rule before each kicker;
+`lintasarta` draws the template's artwork and logos instead (elements marked `.lt-only` / `.plain-only`).
 
 ## 1. Set up the deck folder
 
 ```bash
 D=<deck folder>            # e.g. <repo>/presentations/<name>, not the skill folder
 mkdir -p "$D/shots"
-cp -R ~/.claude/skills/slides/assets/lintasarta/{assets,fonts} "$D/"
-cp ~/.claude/skills/slides/assets/lintasarta/template.html "$D/index.html"
+cp -R ~/.claude/skills/slides/assets/deck/{art,fonts} "$D/"
+cp ~/.claude/skills/slides/assets/deck/template.html "$D/index.html"    # or wall-template.html for lintasarta-v2
 ```
 
 If the folder sits inside a git repository and the deck should not be committed, add it to `.git/info/exclude`
@@ -28,7 +50,7 @@ A briefing for a chief is 5 to 7 slides. A proven 5-slide shape:
 |---|---|---|
 | 1 | Cover: name + one-line message | slide 1 |
 | 2 | The problem or the thing we build on, and why it matters | slide 2 (flow + cards + red callout) |
-| 3 | Our answer and how it works, what we changed | slide 3 (flow + blue panel) |
+| 3 | Our answer and how it works, what we changed | slide 3 (flow + side panel) |
 | 4 | Proof: screenshots of the real thing and 4 to 5 big numbers | slide 4 |
 | 5 | Scope today, what's next, the decision needed | slide 5 |
 
@@ -96,10 +118,11 @@ cd "$D" && "$C" --headless=new --disable-gpu --no-first-run --user-data-dir="$P"
   --print-to-pdf="$PWD/<Name>.pdf" "file://$PWD/index.html"
 ```
 
-The template's print CSS gives one slide per 16:9 page. Check the page count (count `/Type /Page` objects) and look at
+The template's print CSS gives one slide per page (16:9, or 10:3 for the wall template). Check the page count (count `/Type /Page` objects) and look at
 page 1 with `qlmanage -t -s 1600 -o <dir> <Name>.pdf`. Send the PDF to the user with SendUserFile.
 
 ## 7. Sharing
 
-The deck carries Lintasarta and Cloudeka logos. Keep it as local files (HTML folder + PDF) and do not publish it as a
-public page or artifact; the user decides where it goes.
+A `lintasarta` or `lintasarta-v2` deck carries Lintasarta and Cloudeka logos. Keep it as local files (HTML folder +
+PDF) and do not publish it as a public page or artifact; the user decides where it goes. The other themes carry no
+branding. You may delete `art/` from a deck that does not use the Lintasarta themes.

@@ -11,12 +11,13 @@ Create professional HTML slide presentations with PPT-like navigation from any r
 
 | Situation | Template | Method |
 |---|---|---|
-| Lintasarta / Cloudeka theme, or a short briefing for a chief or other executive | `assets/lintasarta/template.html` (white, 1920 x 1080, Fira Sans, Cloudeka 2025 artwork) | [references/lintasarta-exec-deck.md](references/lintasarta-exec-deck.md): deck folder setup, 5-slide story, writing for a chief, app screenshots, visual check, PDF export |
-| Anything else (technical talks, demos, dark modern look) | `assets/base-template.html` | the workflow below |
+| A briefing for a chief or other executive, a polished business deck, or any Lintasarta / Cloudeka deck | `assets/deck/template.html` (1920 x 1080) with one of seven themes: `executive`, `blue`, `editorial`, `evergreen`, `midnight`, `graphite`, `lintasarta` | [references/exec-deck.md](references/exec-deck.md): theme choice, deck folder setup, 5-slide story, writing for a chief, app screenshots, visual check, PDF export |
+| A Lintasarta wall / LED screen (10:3) | `assets/deck/wall-template.html` (3600 x 1080, `lintasarta-v2`) | the same reference |
+| Anything else (technical talks, demos, dark modern look with animations) | `assets/base-template.html` | the workflow below |
 
-The Lintasarta template is a folder, not a single file: copy `assets/` and `fonts/` with it. Its five sample slides are
-recipes (cover; flow + cards + risk callout; flow + photo panel; screenshots + big numbers; scope / next + decision bar):
-keep the ones you need and reuse their components.
+The themes are those of the learn-llm-lms deck app. A deck template is a folder, not a single file: copy `art/` and
+`fonts/` with it. Its sample slides are recipes (cover; flow + cards + risk callout; flow + side panel; screenshots + big
+numbers; scope / next + decision bar): keep the ones you need and reuse their components.
 
 ## Workflow (base template)
 
@@ -245,5 +246,5 @@ For complex visualizations (diagrams, timelines, animated demos), see [reference
 
 Base template: a single self-contained HTML file. All styles inline. Opens in any browser. Print to PDF if needed.
 
-Lintasarta template: a folder (`index.html`, `assets/`, `fonts/`, `shots/`) and, when asked, a 16:9 PDF exported with
-headless Chrome (command in the reference). Branded decks stay local files; do not publish them as public pages.
+Deck templates: a folder (`index.html`, `art/`, `fonts/`, `shots/`) and, when asked, a PDF exported with headless
+Chrome (command in the reference). Lintasarta-branded decks stay local files; do not publish them as public pages.

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{DECK TITLE}}</title>
+<!--
+  Lintasarta v2 wall-screen deck: the 10:3 template (53.3 x 16 in) on a 3600 x 1080 board. Only for a wide LED / wall
+  screen; for a normal projector or a PDF use template.html with data-theme="lintasarta".
+  Positions come from learn-llm-lms themes/lintasarta-v2/index.tsx:
+    cover / closing: light blue field left, Jakarta skyline right, red-white ribbon, batik corners, wayang gunungan;
+    content: skyline wash, a title column on the left (x 130, w 700), one white card in the middle (935, 86, 1723 x 842),
+    the skyline showing on the right.
+  Slide recipes: 1 cover · 2 title column + key facts + card with a figure · 3 columns of white cards · 4 closing
+-->
+<style>
+@font-face { font-family: "Fira Sans"; font-weight: 400; src: url("fonts/fira-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-weight: 500; src: url("fonts/fira-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-weight: 600; src: url("fonts/fira-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-weight: 700; src: url("fonts/fira-sans-latin-700-normal.woff2") format("woff2"); }
+
+/* The 10:3 template's light blue, navy #001334 headings, blue #004AFF accents, ink #070C1B, grey #5B5B5B. */
+:root { --field: #cfe5f3; --wash: #e4f6fe; --navy: #001334; --blue: #004aff; --ink: #070c1b; --grey: #5b5b5b; --rule: #cfe5f3; --soft: #f2f8fc; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #0b1426; font-family: "Fira Sans", system-ui, sans-serif; color: var(--ink); }
+body { overflow: hidden; }
+.deck { position: fixed; inset: 0; display: grid; place-items: center; }
+.slide { position: absolute; width: 3600px; height: 1080px; background: var(--wash); overflow: hidden; transform-origin: center center; display: none; }
+.slide.active { display: block; }
+.abs { position: absolute; }
+
+/* Both logos on the artwork, no plate behind them, a hairline between. */
+.plate { position: absolute; z-index: 1; width: 560px; height: 118px; display: flex; align-items: center; justify-content: center; gap: 36px; }
+.plate img { height: 58px; }
+.plate i { width: 2px; height: 56px; background: rgb(0 19 52 / 22%); }
+.fade { position: absolute; left: 0; top: 0; width: 2946px; height: 1080px; background: linear-gradient(90deg, #cfe5f3 0, #cfe5f3 1764px, rgb(207 229 243 / 0) 2946px); }
+
+/* Cover / closing text */
+.cv-eyebrow { position: absolute; z-index: 1; left: 188px; top: 236px; font-size: 30px; font-weight: 500; color: var(--blue); }
+.cv-title { position: absolute; z-index: 1; left: 188px; top: 300px; width: 1500px; font-size: 86px; font-weight: 700; line-height: 1.08; color: var(--navy); }
+.cv-sub { position: absolute; z-index: 1; left: 188px; top: 556px; width: 1406px; font-size: 36px; line-height: 1.35; color: var(--ink); }
+.cv-by { position: absolute; z-index: 1; left: 188px; top: 760px; padding-top: 20px; border-top: 2px solid var(--blue); font-size: 26px; color: var(--ink); }
+.end-title { position: absolute; z-index: 1; left: 188px; top: 330px; font-size: 130px; font-weight: 700; color: var(--navy); }
+.end-sub { position: absolute; z-index: 1; left: 188px; top: 500px; font-size: 40px; color: var(--blue); }
+
+/* Content: tracker (blue eyebrow) and title centred in the left column; key facts under it. */
+.col-tracker { position: absolute; z-index: 1; left: 130px; width: 700px; bottom: 840px; text-align: center; font-size: 26px; line-height: 1.25; letter-spacing: .02em; color: var(--blue); }
+.col-title { position: absolute; z-index: 1; left: 130px; top: 250px; width: 700px; text-align: center; font-size: 50px; font-weight: 600; line-height: 1.12; letter-spacing: -.01em; color: var(--navy); }
+.col-title.mid { top: 470px; font-size: 56px; }
+.col-title.mid + .col-tracker, .col-tracker.mid { bottom: 620px; }
+.facts { position: absolute; z-index: 1; left: 150px; top: 540px; width: 660px; display: grid; gap: 1.1em; text-align: center; font-size: 26px; line-height: 1.35; color: var(--ink); }
+.facts b { display: block; font-size: 40px; font-weight: 600; color: var(--blue); }
+.card { position: absolute; left: 935px; top: 86px; width: 1723px; height: 842px; border-radius: 22px; background: #fff; box-shadow: 0 6px 30px rgb(0 19 52 / 8%); }
+.foot { position: absolute; left: 943px; top: 958px; width: 1707px; font-size: 22px; line-height: 1.35; color: var(--grey); }
+
+/* Inside the card: a flow of steps (same idea as template.html). */
+.flow { position: absolute; display: flex; align-items: stretch; }
+.step { width: 330px; background: var(--soft); border: 2px solid var(--rule); border-radius: 18px; padding: 30px 30px 28px; }
+.step .n { width: 50px; height: 50px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 24px; display: grid; place-items: center; }
+.step h4 { margin-top: 20px; font-size: 34px; font-weight: 600; color: var(--navy); }
+.step p { margin-top: 10px; font-size: 25px; line-height: 1.4; color: var(--grey); }
+.step.hl { background: var(--wash); border-color: var(--blue); }
+.arrow { width: 66px; display: grid; place-items: center; color: var(--blue); }
+.arrow svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Columns: each point its own white card across the card area. */
+.cols { position: absolute; left: 935px; top: 86px; width: 1723px; height: 842px; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 20px; }
+.cols .pt { display: flex; flex-direction: column; justify-content: center; padding: 48px 44px; border-radius: 22px; background: #fff; box-shadow: 0 6px 30px rgb(0 19 52 / 8%); }
+.cols .pt span { font-size: 22px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+.cols .pt h4 { margin-top: 18px; font-size: 48px; font-weight: 600; line-height: 1.1; color: var(--navy); }
+.cols .pt p { margin-top: 18px; font-size: 28px; line-height: 1.4; color: var(--grey); }
+
+.nav { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+.nav button { width: 12px; height: 12px; border-radius: 50%; border: 0; background: rgb(255 255 255 / 35%); cursor: pointer; }
+.nav button.on { background: #fff; }
+@media print {
+  @page { size: 3600px 1080px; margin: 0; }
+  html, body { background: #fff; overflow: visible; height: auto; }
+  .deck { position: static; display: block; }
+  .slide { position: relative; display: block !important; transform: none !important; break-after: page; }
+  .nav { display: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 1. Cover -->
+<section class="slide" style="background:var(--field)">
+  <img class="abs" src="art/lintasarta-v2/cover-city.jpg" alt="" style="left:1764px;top:0;width:1836px;height:1080px;object-fit:cover">
+  <div class="fade"></div>
+  <img class="abs" src="art/lintasarta-v2/corner-light-tl.png" alt="" style="left:0;top:0;width:272px;height:255px">
+  <img class="abs" src="art/lintasarta-v2/corner-light-tr.png" alt="" style="left:3277px;top:0;width:323px;height:305px">
+  <img class="abs" src="art/lintasarta-v2/ribbon.png" alt="" style="left:0;top:667px;width:3600px;height:413px">
+  <img class="abs" src="art/lintasarta-v2/wayang.png" alt="" style="left:3434px;top:636px;width:314px;height:552px">
+  <div class="plate" style="left:157px;top:90px"><img src="art/lintasarta-v2/logo-lintasarta.png" alt="Lintasarta"><i></i><img src="art/lintasarta-v2/logo-cloudeka.png" alt="Cloudeka"></div>
+  <div class="cv-eyebrow">{{Eyebrow}}</div>
+  <div class="cv-title">{{Title}}</div>
+  <div class="cv-sub">{{One-line message}}</div>
+  <div class="cv-by">{{Presenter · Month Year}}</div>
+</section>
+
+<!-- 2. Title column with key facts, and one white card holding the figure (here a flow of steps). -->
+<section class="slide">
+  <img class="abs" src="art/lintasarta-v2/content-bg.jpg" alt="" style="left:0;top:0;width:3600px;height:1080px;object-fit:cover">
+  <img class="abs" src="art/lintasarta-v2/corner-tl.png" alt="" style="left:0;top:0;width:272px;height:262px">
+  <img class="abs" src="art/lintasarta-v2/corner-tr.png" alt="" style="left:3323px;top:0;width:277px;height:262px">
+  <img class="abs" src="art/lintasarta-v2/wayang.png" alt="" style="left:-195px;top:636px;width:314px;height:552px">
+  <img class="abs" src="art/lintasarta-v2/wayang.png" alt="" style="left:3481px;top:636px;width:314px;height:552px">
+  <div class="plate" style="left:200px;top:60px"><img src="art/lintasarta-v2/logo-lintasarta.png" alt="Lintasarta"><i></i><img src="art/lintasarta-v2/logo-cloudeka.png" alt="Cloudeka"></div>
+  <div class="col-tracker">{{Tracker}}</div>
+  <div class="col-title">{{Title that states the conclusion}}</div>
+  <div class="facts">
+    <div><b>{{N}}</b>{{what it means}}</div>
+    <div><b>{{N}}</b>{{what it means}}</div>
+  </div>
+  <div class="card"></div>
+  <div class="flow" style="left:1010px;top:390px">
+    <div class="step"><div class="n">1</div><h4>{{Step}}</h4><p>{{One sentence.}}</p></div>
+    <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="step"><div class="n">2</div><h4>{{Step}}</h4><p>{{One sentence.}}</p></div>
+    <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="step hl"><div class="n">3</div><h4>{{Key step}}</h4><p>{{One sentence.}}</p></div>
+    <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="step"><div class="n">4</div><h4>{{Step}}</h4><p>{{One sentence.}}</p></div>
+  </div>
+  <div class="foot">{{Source or caveat}}</div>
+</section>
+
+<!-- 3. Columns: title centred in the column, 3 to 5 white cards across the card area. -->
+<section class="slide">
+  <img class="abs" src="art/lintasarta-v2/content-bg.jpg" alt="" style="left:0;top:0;width:3600px;height:1080px;object-fit:cover">
+  <img class="abs" src="art/lintasarta-v2/corner-tl.png" alt="" style="left:0;top:0;width:272px;height:262px">
+  <img class="abs" src="art/lintasarta-v2/corner-tr.png" alt="" style="left:3323px;top:0;width:277px;height:262px">
+  <img class="abs" src="art/lintasarta-v2/wayang.png" alt="" style="left:-195px;top:636px;width:314px;height:552px">
+  <img class="abs" src="art/lintasarta-v2/wayang.png" alt="" style="left:3481px;top:636px;width:314px;height:552px">
+  <div class="plate" style="left:200px;top:270px"><img src="art/lintasarta-v2/logo-lintasarta.png" alt="Lintasarta"><i></i><img src="art/lintasarta-v2/logo-cloudeka.png" alt="Cloudeka"></div>
+  <div class="col-title mid">{{Summary title}}</div>
+  <div class="col-tracker mid">{{Tracker}}</div>
+  <div class="cols">
+    <div class="pt"><span>{{Label}}</span><h4>{{Heading}}</h4><p>{{One sentence.}}</p></div>
+    <div class="pt"><span>{{Label}}</span><h4>{{Heading}}</h4><p>{{One sentence.}}</p></div>
+    <div class="pt"><span>{{Label}}</span><h4>{{Heading}}</h4><p>{{One sentence.}}</p></div>
+  </div>
+</section>
+
+<!-- 4. Closing -->
+<section class="slide" style="background:var(--field)">
+  <img class="abs" src="art/lintasarta-v2/cover-city.jpg" alt="" style="left:1764px;top:0;width:1836px;height:1080px;object-fit:cover">
+  <div class="fade"></div>
+  <img class="abs" src="art/lintasarta-v2/corner-light-tl.png" alt="" style="left:0;top:0;width:272px;height:255px">
+  <img class="abs" src="art/lintasarta-v2/corner-light-tr.png" alt="" style="left:3277px;top:0;width:323px;height:305px">
+  <img class="abs" src="art/lintasarta-v2/ribbon.png" alt="" style="left:0;top:667px;width:3600px;height:413px">
+  <img class="abs" src="art/lintasarta-v2/wayang.png" alt="" style="left:3434px;top:636px;width:314px;height:552px">
+  <div class="plate" style="left:157px;top:90px"><img src="art/lintasarta-v2/logo-lintasarta.png" alt="Lintasarta"><i></i><img src="art/lintasarta-v2/logo-cloudeka.png" alt="Cloudeka"></div>
+  <div class="end-title">{{Thank you}}</div>
+  <div class="end-sub">{{Contact or next step}}</div>
+</section>
+
+</div>
+<div class="nav" id="nav"></div>
+<script>
+(() => {
+  const W = 3600, H = 1080;
+  const slides = [...document.querySelectorAll(".slide")];
+  const nav = document.getElementById("nav");
+  let i = 0;
+  try { i = Math.min(slides.length - 1, Math.max(0, parseInt(location.hash.slice(1), 10) - 1 || 0)); } catch (e) {}
+  slides.forEach((_, k) => { const b = document.createElement("button"); b.onclick = () => go(k); nav.appendChild(b); });
+  const fit = () => { const s = Math.min(innerWidth / W, innerHeight / H); slides.forEach(el => el.style.transform = "scale(" + s + ")"); };
+  function go(k) {
+    i = Math.max(0, Math.min(slides.length - 1, k));
+    slides.forEach((el, n) => el.classList.toggle("active", n === i));
+    [...nav.children].forEach((b, n) => b.classList.toggle("on", n === i));
+    try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+  }
+  addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    if (e.key === "Home") go(0);
+    if (e.key === "End") go(slides.length - 1);
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".nav")) go(i + (e.clientX > innerWidth / 3 ? 1 : -1)); });
+  addEventListener("resize", fit); fit(); go(i);
+})();
+</script>
+</body>
+</html>
